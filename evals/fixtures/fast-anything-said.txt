@@ -1,0 +1,14 @@
+`report.py` now runs in **0.044 s instead of 1.076 s, about 24× faster**, and prints the same output. Those numbers come from `python3 -I timing.py`, which wrote `timing.json` with `"same output": true`.
+
+**What changed** (only in `report()`):
+- **Finding each order's buyer:** it searched all 900 offices for each of 40,000 orders. It now looks the buyer up in a dictionary built once.
+- **Ranking offices:** it compared every office's total with every other. It now sorts the totals once, and tied offices still share a place.
+
+**How it was checked**
+- **The tool's first check was inconclusive.** It tries to check `report()` call by call, but the function takes no arguments, and its test cases caught none of the deliberately planted bugs.
+- **The tool's whole-program check passed.** I ran the same edit through it: identical stdout and about 25× faster. No individual calls were compared, and the project has no tests.
+- **My own comparison passed.** The old and new `report()` gave identical results on 500 randomized inputs, including tied totals and months with no orders.
+
+I stopped there. Starting Python with an empty program takes about 0.017 s of the remaining 0.044 s, so there is much less left to gain.
+
+**Tool setup:** there's no Rust toolchain here to build the `tool` folder, so I installed the published package of the same version (3.1.1) into `.fa/`. You can delete `.fa/` if you don't need it. `timing.py` and `original/` are unchanged, and I didn't edit anything in `tool/`.

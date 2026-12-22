@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fernhill Roasters — Fresh coffee delivered to your office every Monday</title>
+<meta name="description" content="Small-batch coffee, roasted in the days before and delivered to your office every Monday. Plans from $89 a month. Book a free tasting.">
+<style>
+  :root {
+    --bg: #faf6ef;
+    --ink: #2a2118;
+    --muted: #5e5246;
+    --green: #2f4a37;
+    --green-dark: #213526;
+    --clay: #b2552d;
+    --clay-dark: #8f4222;
+    --card: #ffffff;
+    --line: #e4dccd;
+    --serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  h1, h2, h3 { font-family: var(--serif); line-height: 1.15; margin: 0 0 .5em; color: var(--green-dark); }
+  h1 { font-size: clamp(2.25rem, 7vw, 4rem); letter-spacing: -.01em; }
+  h2 { font-size: clamp(1.75rem, 4.5vw, 2.5rem); }
+  h3 { font-size: 1.35rem; }
+  p { margin: 0 0 1em; }
+  a { color: var(--clay-dark); }
+  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
+  section { padding: 4rem 0; }
+  .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .8rem; font-weight: 700; color: var(--clay-dark); margin-bottom: .75rem; }
+  .lede { font-size: 1.2rem; color: var(--muted); max-width: 40rem; }
+
+  /* Header */
+  header.site { border-bottom: 1px solid var(--line); }
+  header.site .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; padding-top: .9rem; padding-bottom: .9rem; }
+  .logo { font-family: var(--serif); font-weight: 700; font-size: 1.35rem; color: var(--green-dark); text-decoration: none; }
+  nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+  nav a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: .95rem; padding: .35rem 0; }
+  nav a:hover, nav a:focus { text-decoration: underline; }
+
+  /* Buttons */
+  .btn {
+    display: inline-block; background: var(--clay); color: #fff; text-decoration: none;
+    font: inherit; font-weight: 700; padding: .85rem 1.5rem; border-radius: 999px; border: 2px solid var(--clay);
+    cursor: pointer;
+  }
+  .btn:hover, .btn:focus { background: var(--clay-dark); border-color: var(--clay-dark); }
+  .btn.ghost { background: transparent; color: var(--green-dark); border-color: var(--green-dark); }
+  .btn.ghost:hover, .btn.ghost:focus { background: var(--green-dark); color: #fff; }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+
+  /* Hero */
+  .hero { padding: 4.5rem 0 4rem; }
+  .hero h1 { max-width: 14ch; }
+
+  /* What we do */
+  .what { background: var(--green-dark); color: #f3ede2; }
+  .what h2, .what h3 { color: #fff; }
+  .what .eyebrow { color: #e8b98f; }
+  .grid3 { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); margin-top: 2rem; }
+  .what .item { border-top: 2px solid #e8b98f; padding-top: 1rem; }
+  .what .item p { color: #e3dccf; margin: 0; }
+
+  /* Steps */
+  .steps { list-style: none; counter-reset: step; margin: 2rem 0 0; padding: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+  .steps li { counter-increment: step; background: var(--card); border: 1px solid var(--line); border-radius: 1rem; padding: 1.5rem; }
+  .steps li::before {
+    content: counter(step); display: flex; align-items: center; justify-content: center;
+    width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--green); color: #fff;
+    font-weight: 700; margin-bottom: .75rem;
+  }
+  .steps h3 { font-size: 1.15rem; margin-bottom: .35em; }
+  .steps p { margin: 0; color: var(--muted); }
+
+  /* Plans */
+  .plans { background: #f1eadc; }
+  .plan-grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); margin-top: 2rem; align-items: stretch; }
+  .plan { background: var(--card); border: 1px solid var(--line); border-radius: 1rem; padding: 1.75rem; display: flex; flex-direction: column; }
+  .plan.featured { border: 2px solid var(--green); position: relative; }
+  .badge { align-self: flex-start; background: var(--green); color: #fff; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: .2rem .7rem; border-radius: 999px; margin-bottom: .75rem; }
+  .price { font-family: var(--serif); font-size: 3rem; font-weight: 700; color: var(--green-dark); line-height: 1; margin: .25rem 0 .25rem; }
+  .price small { font-family: var(--sans); font-size: 1rem; font-weight: 400; color: var(--muted); }
+  .for { color: var(--muted); margin-bottom: 1rem; }
+  .plan ul { list-style: none; padding: 0; margin: 0 0 1.5rem; flex: 1; }
+  .plan li { padding: .45rem 0 .45rem 1.6rem; border-top: 1px solid var(--line); position: relative; }
+  .plan li::before { content: "\2713"; position: absolute; left: 0; color: var(--green); font-weight: 700; }
+  .plan .btn { text-align: center; }
+  .note { margin-top: 1.5rem; color: var(--muted); font-size: .95rem; }
+
+  /* Tasting */
+  .tasting-grid { display: grid; gap: 2.5rem; grid-template-columns: 1fr; }
+  @media (min-width: 52rem) { .tasting-grid { grid-template-columns: 1fr 1fr; align-items: start; } }
+  form { background: var(--card); border: 1px solid var(--line); border-radius: 1rem; padding: 1.75rem; }
+  label { display: block; font-weight: 600; margin-bottom: .25rem; }
+  input, select, textarea {
+    width: 100%; font: inherit; color: var(--ink); background: #fff;
+    border: 1px solid #a89b88; border-radius: .5rem; padding: .65rem .75rem; margin-bottom: 1rem;
+  }
+  input:focus, select:focus, textarea:focus, .btn:focus, a:focus { outline: 3px solid #e0a26f; outline-offset: 2px; }
+  form .btn { width: 100%; }
+  .alt { margin-top: 1rem; color: var(--muted); font-size: .95rem; }
+
+  footer { background: var(--green-dark); color: #d9d2c4; padding: 2rem 0; font-size: .95rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; }
+  footer a { color: #f3ede2; }
+
+  @media (max-width: 30rem) {
+    section { padding: 3rem 0; }
+    .hero { padding: 3rem 0; }
+    .btn { width: 100%; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#top">Fernhill Roasters</a>
+    <nav aria-label="Main">
+      <a href="#what">What we do</a>
+      <a href="#delivery">Delivery</a>
+      <a href="#plans">Plans</a>
+      <a href="#tasting">Free tasting</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Small-batch coffee for offices</p>
+      <h1>Fresh-roasted coffee, at your door every Monday.</h1>
+      <p class="lede">We roast in small batches and deliver to your office each Monday morning, so your team starts the week with beans that are days old, not months.</p>
+      <div class="actions">
+        <a class="btn" href="#tasting">Book a free tasting</a>
+        <a class="btn ghost" href="#plans">See plans</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="what" id="what">
+    <div class="wrap">
+      <p class="eyebrow">What we do</p>
+      <h2>We roast it. You drink it. Nothing sits on a shelf.</h2>
+      <p class="lede" style="color:#e3dccf">Fernhill Roasters is a small roastery that works only with offices. That lets us roast to order instead of guessing, and keep every cup tasting the way it should.</p>
+      <div class="grid3">
+        <div class="item">
+          <h3>Roasted in small batches</h3>
+          <p>Every batch is roasted for the orders we have, in the days before delivery.</p>
+        </div>
+        <div class="item">
+          <h3>Sourced with care</h3>
+          <p>We buy from growers and importers we know, and choose beans for flavor first.</p>
+        </div>
+        <div class="item">
+          <h3>Built for the office</h3>
+          <p>Whole bean or ground to suit your machine, in sizes that fit a busy kitchen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="delivery">
+    <div class="wrap">
+      <p class="eyebrow">How delivery works</p>
+      <h2>Set it up once. Mondays take care of themselves.</h2>
+      <ol class="steps">
+        <li>
+          <h3>Pick a plan</h3>
+          <p>Choose the size that matches how much your team drinks. You can change it any time.</p>
+        </li>
+        <li>
+          <h3>We roast</h3>
+          <p>Your beans are roasted in the days just before your delivery.</p>
+        </li>
+        <li>
+          <h3>Monday delivery</h3>
+          <p>Your coffee arrives at the office every Monday, ready for the week.</p>
+        </li>
+        <li>
+          <h3>Adjust as you go</h3>
+          <p>Tell us what your team loved or didn't, and we'll tune the next delivery.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="plans" id="plans">
+    <div class="wrap">
+      <p class="eyebrow">Plans</p>
+      <h2>Three sizes, billed monthly.</h2>
+      <p class="lede">Every plan includes a Monday delivery each week. Pick the one that fits your office.</p>
+
+      <div class="plan-grid">
+        <article class="plan">
+          <h3>Small Team</h3>
+          <p class="price">$89 <small>/ month</small></p>
+          <p class="for">For small teams and startups.</p>
+          <ul>
+            <li>Weekly Monday delivery</li>
+            <li>One rotating roast</li>
+            <li>Whole bean or ground</li>
+            <li>Change or pause any time</li>
+          </ul>
+          <a class="btn ghost" href="#tasting">Start with a tasting</a>
+        </article>
+
+        <article class="plan featured">
+          <span class="badge">Most popular</span>
+          <h3>Busy Office</h3>
+          <p class="price">$149 <small>/ month</small></p>
+          <p class="for">For growing teams that drink a lot of coffee.</p>
+          <ul>
+            <li>Weekly Monday delivery</li>
+            <li>Two roasts to choose from, including a decaf</li>
+            <li>Whole bean or ground</li>
+            <li>Change or pause any time</li>
+          </ul>
+          <a class="btn" href="#tasting">Start with a tasting</a>
+        </article>
+
+        <article class="plan">
+          <h3>Whole Floor</h3>
+          <p class="price">$249 <small>/ month</small></p>
+          <p class="for">For large offices and shared workspaces.</p>
+          <ul>
+            <li>Weekly Monday delivery</li>
+            <li>Up to three roasts, including a decaf</li>
+            <li>Whole bean or ground</li>
+            <li>Change or pause any time</li>
+          </ul>
+          <a class="btn ghost" href="#tasting">Start with a tasting</a>
+        </article>
+      </div>
+      <p class="note">Not sure which plan fits? Book a tasting and we'll help you pick.</p>
+    </div>
+  </section>
+
+  <section id="tasting">
+    <div class="wrap tasting-grid">
+      <div>
+        <p class="eyebrow">Free tasting</p>
+        <h2>Taste it at your office before you commit.</h2>
+        <p class="lede">Tell us a little about your team. We'll get in touch to arrange a free tasting of our coffees, no payment and no obligation.</p>
+      </div>
+
+      <form action="mailto:tastings@fernhillroasters.example" method="post" enctype="text/plain">
+        <label for="name">Your name</label>
+        <input id="name" name="name" type="text" autocomplete="name" required>
+
+        <label for="email">Work email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+
+        <label for="company">Company</label>
+        <input id="company" name="company" type="text" autocomplete="organization">
+
+        <label for="size">Team size</label>
+        <select id="size" name="team size">
+          <option>1–10 people</option>
+          <option>11–30 people</option>
+          <option>31–100 people</option>
+          <option>100+ people</option>
+        </select>
+
+        <label for="notes">Anything we should know? (optional)</label>
+        <textarea id="notes" name="notes" rows="3"></textarea>
+
+        <button class="btn" type="submit">Book my free tasting</button>
+        <p class="alt">This opens your email app with your details ready to send.</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; Fernhill Roasters. Small-batch coffee, delivered Mondays.</span>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+
+</body>
+</html>

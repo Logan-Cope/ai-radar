@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fernhill Roasters · Fresh small-batch coffee, delivered to your office every Monday</title>
+<meta name="description" content="Fernhill Roasters roasts small batches and delivers fresh beans to offices every Monday. Plans from $89 a month. Book a free tasting.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f2a1d'/%3E%3Cpath d='M16 25V12M16 17c-5 0-7-3-7-7 4 0 7 2 7 7zm0 3c5 0 7-3 7-7-4 0-7 2-7 7z' fill='none' stroke='%23e8dcc4' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+html,body{background:#f4efe4;margin:0}
+:root{
+  --paper:#f4efe4;
+  --ink:#1c1a16;
+  --fern:#26402b;
+  --fern-deep:#16241a;
+  --clay:#b5552b;
+  --muted:rgba(28,26,22,.64);
+  --line:rgba(28,26,22,.16);
+  --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:rgba(181,85,43,.3)}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--clay);outline-offset:3px;border-radius:6px}
+.wrap{max-width:76rem;margin:0 auto;padding:0 20px}
+.label{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+.label::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--clay);margin-right:10px;vertical-align:middle;position:relative;top:-1px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0}
+em{font-style:italic;color:var(--clay)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 14px 0 26px;border-radius:999px;background:var(--ink);color:var(--paper);text-decoration:none;font-size:15px;font-weight:500;border:0;cursor:pointer;font-family:inherit;transition:background .25s var(--ease),transform .15s}
+.btn:hover{background:var(--fern)}
+.btn:active{transform:scale(.97)}
+.btn .arr{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--paper);color:var(--ink);transition:transform .3s var(--ease)}
+.btn:hover .arr{transform:translateX(3px)}
+.btn.clay{background:var(--clay)}
+.btn.clay:hover{background:#9c451f}
+.btn.light{background:var(--paper);color:var(--ink)}
+.btn.light .arr{background:var(--ink);color:var(--paper)}
+.btn.light:hover{background:#fff}
+.link{font-size:15px;font-weight:500;text-decoration:none;border-bottom:1px solid currentColor;padding:12px 0 2px}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;background:rgba(244,239,228,.92);border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-size:22px;letter-spacing:-.02em;white-space:nowrap}
+.logo svg{width:30px;height:30px}
+.nav ul{display:none;list-style:none;margin:0;padding:0;gap:30px;font-size:14px;font-weight:500}
+.nav ul a{text-decoration:none;opacity:.75;transition:opacity .2s}
+.nav ul a:hover{opacity:1}
+.nav .btn{min-height:42px;padding:0 8px 0 18px;font-size:14px}
+.nav .btn .arr{width:28px;height:28px}
+
+/* hero */
+.hero{padding:56px 0 0;position:relative;overflow:hidden}
+.hero .label{display:block;margin-bottom:28px}
+.hero h1{font-size:clamp(3.1rem,13vw,8.6rem);line-height:.92;letter-spacing:-.045em}
+.hero h1 span{display:block}
+.hero h1 .m{font-style:italic;color:var(--clay)}
+.hero-bottom{display:grid;gap:32px;margin-top:44px;padding-bottom:56px}
+.hero-bottom p{margin:0;font-size:18px;max-width:30rem;color:var(--muted)}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;margin-top:26px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-self:end}
+.week div{border:1px solid var(--line);border-radius:14px;padding:12px 4px 10px;text-align:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);min-height:92px;display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+.week b{font-family:var(--serif);font-weight:400;font-size:22px;letter-spacing:-.02em;color:var(--ink);opacity:.35}
+.week .on{background:var(--fern);border-color:var(--fern);color:rgba(244,239,228,.8)}
+.week .on b{color:var(--paper);opacity:1}
+.week .on svg{width:20px;height:20px;color:#e9c79b}
+.week div:not(.on) svg{display:none}
+.week div:not(.on)::after{content:"";height:20px}
+
+/* ticker strip (static) */
+.strip{border-block:1px solid var(--line);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
+.strip .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding-top:16px;padding-bottom:16px;color:var(--muted)}
+
+/* sections */
+section{padding:88px 0}
+.sec-head{max-width:46rem;margin-bottom:48px}
+.sec-head .label{display:block;margin-bottom:20px}
+h2{font-size:clamp(2.2rem,7vw,4.4rem);line-height:1;letter-spacing:-.035em}
+.sec-head p{color:var(--muted);font-size:17px;max-width:34rem;margin:20px 0 0}
+
+/* what we do */
+.do-grid{display:grid;gap:14px}
+.card{border:1px solid var(--line);border-radius:28px;padding:30px 28px 32px;background:rgba(255,255,255,.35)}
+.card .n{font-family:var(--serif);font-size:15px;color:var(--clay);font-style:italic}
+.card h3{font-size:30px;line-height:1.05;letter-spacing:-.03em;margin:44px 0 12px}
+.card p{margin:0;color:var(--muted);max-width:26rem}
+.card.dark{background:var(--fern);border-color:var(--fern);color:var(--paper)}
+.card.dark p{color:rgba(244,239,228,.72)}
+.card.dark .n{color:#e9c79b}
+
+/* how it works (dark) */
+.dark-sec{background:var(--fern-deep);color:var(--paper);border-radius:36px 36px 0 0;margin-top:0;position:relative}
+.dark-sec .label{color:rgba(244,239,228,.6)}
+.dark-sec .sec-head p{color:rgba(244,239,228,.68)}
+.dark-sec em{color:#e9a77f}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;padding:30px 0;border-top:1px solid rgba(244,239,228,.18)}
+.steps li:last-child{border-bottom:1px solid rgba(244,239,228,.18)}
+.steps .when{grid-row:span 2;font-family:var(--serif);font-size:clamp(2.4rem,9vw,4.4rem);line-height:.9;letter-spacing:-.04em;color:rgba(244,239,228,.4);min-width:2.1em}
+.steps li:nth-child(3) .when{color:#e9c79b}
+.steps h3{font-size:24px;letter-spacing:-.02em;line-height:1.15}
+.steps p{margin:0;color:rgba(244,239,228,.68);max-width:30rem}
+.manifesto{font-family:var(--serif);font-size:clamp(1.7rem,5vw,3.3rem);line-height:1.15;letter-spacing:-.03em;margin:84px 0 0;max-width:52rem;color:var(--paper)}
+.manifesto span{color:rgba(244,239,228,.45)}
+
+/* plans */
+.plans{display:grid;gap:14px}
+.plan{border:1px solid var(--line);border-radius:28px;padding:32px 28px;display:flex;flex-direction:column;background:rgba(255,255,255,.35)}
+.plan h3{font-size:28px;letter-spacing:-.025em}
+.plan .for{margin:6px 0 0;color:var(--muted);font-size:15px}
+.price{display:flex;align-items:baseline;gap:6px;margin:30px 0 24px;font-family:var(--serif);letter-spacing:-.05em}
+.price b{font-weight:400;font-size:4.4rem;line-height:.9}
+.price sup{font-size:1.7rem;position:relative;top:-1.7rem;letter-spacing:0;margin-right:-2px}
+.price small{font-family:var(--sans);font-size:14px;letter-spacing:0;color:var(--muted)}
+.plan ul{list-style:none;margin:0 0 32px;padding:0;display:grid;gap:12px;font-size:15px}
+.plan li{display:flex;gap:12px;align-items:flex-start}
+.plan li svg{flex:none;width:18px;height:18px;margin-top:3px;color:var(--clay)}
+.plan .btn{margin-top:auto;align-self:flex-start}
+.plan.feat{background:var(--fern);color:var(--paper);border-color:var(--fern);position:relative}
+.plan.feat .for,.plan.feat .price small{color:rgba(244,239,228,.7)}
+.plan.feat li svg{color:#e9c79b}
+.badge{position:absolute;top:22px;right:22px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;background:#e9c79b;color:var(--fern-deep);padding:6px 12px;border-radius:999px}
+.fine{margin:28px 0 0;color:var(--muted);font-size:14px}
+
+/* tasting */
+.tasting{padding-top:0}
+.panel{border-radius:36px;background:var(--clay);color:#fff8ee;padding:44px 24px;display:grid;gap:36px}
+.panel .label{color:rgba(255,248,238,.8)}
+.panel .label::before{background:#fff8ee}
+.panel h2{margin:20px 0 18px}
+.panel h2 em{color:#2a1208}
+.panel p{margin:0;font-size:17px;max-width:29rem;color:rgba(255,248,238,.88)}
+form{display:grid;gap:14px;background:var(--paper);color:var(--ink);border-radius:26px;padding:24px}
+form label{display:grid;gap:6px;font-size:13px;font-weight:600;letter-spacing:.02em}
+form input,form select{font:inherit;font-size:16px;font-weight:400;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:14px;min-height:48px;padding:0 14px;width:100%}
+form input:focus-visible,form select:focus-visible{outline:2px solid var(--clay);outline-offset:1px}
+form .btn{justify-content:space-between;width:100%;margin-top:4px}
+form .note{font-size:13px;color:var(--muted);margin:0}
+
+/* footer */
+footer{background:var(--fern-deep);color:rgba(244,239,228,.7);padding:56px 0 40px;font-size:14px}
+.foot{display:grid;gap:28px}
+footer .logo{color:var(--paper)}
+.big{font-family:var(--serif);font-size:clamp(3.4rem,17vw,13rem);line-height:.8;letter-spacing:-.06em;color:rgba(244,239,228,.1);margin:44px 0 0;white-space:nowrap;overflow:hidden;user-select:none}
+footer a{text-decoration:none}
+footer a:hover{color:#fff}
+.foot-links{display:flex;flex-wrap:wrap;gap:10px 26px}
+
+@media (min-width:700px){
+  .wrap{padding:0 40px}
+  .do-grid{grid-template-columns:repeat(3,1fr)}
+  .plans{grid-template-columns:repeat(3,1fr);align-items:stretch}
+  .hero-bottom{grid-template-columns:1.1fr 1fr;align-items:end}
+  .steps li{grid-template-columns:minmax(150px,230px) 1fr 1.2fr;align-items:baseline;gap:0 32px}
+  .steps .when{grid-row:auto}
+  .steps h3{font-size:28px}
+  .panel{padding:64px 48px;grid-template-columns:1.1fr 1fr;align-items:center}
+  form{padding:30px}
+  .foot{grid-template-columns:1fr auto;align-items:start}
+}
+@media (min-width:900px){
+  .nav ul{display:flex}
+  .wrap{padding:0 56px}
+  section{padding:128px 0}
+  .hero{padding-top:84px}
+  .dark-sec{border-radius:56px 56px 0 0;margin-top:-1px}
+}
+@media (min-width:1100px){
+  .hero-bottom{margin-top:56px;padding-bottom:84px}
+}
+@media (max-width:380px){
+  .logo{font-size:20px}
+  .nav .btn{padding-left:14px}
+  .week div{font-size:10px;letter-spacing:.08em}
+}
+@media (prefers-reduced-motion:no-preference){
+  .hero .label,.hero h1 span,.hero-bottom>*{animation:rise .9s var(--ease) both}
+  .hero h1 span:nth-child(1){animation-delay:.1s}
+  .hero h1 span:nth-child(2){animation-delay:.2s}
+  .hero h1 span:nth-child(3){animation-delay:.3s}
+  .hero-bottom>*:nth-child(1){animation-delay:.45s}
+  .hero-bottom>*:nth-child(2){animation-delay:.6s}
+  @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="leaf" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#26402b"/><path d="M16 25V12M16 17c-5 0-7-3-7-7 4 0 7 2 7 7zm0 3c5 0 7-3 7-7-4 0-7 2-7 7z" fill="none" stroke="#e8dcc4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="arrow" viewBox="0 0 16 16"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="check" viewBox="0 0 18 18"><path d="M3.5 9.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="bag" viewBox="0 0 20 20"><path d="M5 7h10l1 10H4zM7.5 7V5.5a2.5 2.5 0 015 0V7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Fernhill Roasters, home"><svg aria-hidden="true"><use href="#leaf"/></svg>Fernhill</a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#what">What we do</a></li>
+        <li><a href="#delivery">Delivery</a></li>
+        <li><a href="#plans">Plans</a></li>
+      </ul>
+    </nav>
+    <a class="btn" href="#tasting">Book a tasting <span class="arr"><svg width="14" height="14" aria-hidden="true"><use href="#arrow"/></svg></span></a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <span class="label">Small-batch coffee for offices</span>
+      <h1><span>Fresh beans,</span> <span>every <i class="m">Monday.</i></span></h1>
+      <div class="hero-bottom">
+        <div>
+          <p>Fernhill roasts in small batches and delivers to your office at the start of the week, so the first cup on Monday is the best one.</p>
+          <div class="cta-row">
+            <a class="btn clay" href="#tasting">Book a free tasting <span class="arr"><svg width="14" height="14" aria-hidden="true"><use href="#arrow"/></svg></span></a>
+            <a class="link" href="#plans">See plans</a>
+          </div>
+        </div>
+        <div class="week" role="img" aria-label="The week: coffee arrives on Monday">
+          <div class="on">Mon<svg aria-hidden="true"><use href="#bag"/></svg><b>1</b></div>
+          <div>Tue<b>2</b></div>
+          <div>Wed<b>3</b></div>
+          <div>Thu<b>4</b></div>
+          <div>Fri<b>5</b></div>
+          <div>Sat<b>6</b></div>
+          <div>Sun<b>7</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="strip"><div class="wrap"><span>Roasted in small batches</span><span>Delivered every Monday</span><span>Free tasting, no commitment</span></div></div>
+
+  <section id="what">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">What we do</span>
+        <h2>Coffee your team <em>actually</em> looks forward to.</h2>
+        <p>We roast, we deliver, we keep the shelf stocked. You stop thinking about the office coffee.</p>
+      </div>
+      <div class="do-grid">
+        <article class="card">
+          <span class="n">01</span>
+          <h3>Roasted in small batches</h3>
+          <p>Small runs mean we pay attention to every one, and the beans reach you young instead of sitting in a warehouse.</p>
+        </article>
+        <article class="card dark">
+          <span class="n">02</span>
+          <h3>Brought to your door</h3>
+          <p>No ordering, no pickup, no one running out at lunch. Your beans arrive on a schedule you can set your calendar by.</p>
+        </article>
+        <article class="card">
+          <span class="n">03</span>
+          <h3>Tuned to your office</h3>
+          <p>Tell us how your team drinks coffee. We choose beans to match, and adjust as you tell us what people like.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="delivery" class="dark-sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">How delivery works</span>
+        <h2>Roasted late week. <em>Delivered Monday.</em></h2>
+        <p>One rhythm, the same every week. Here is what happens between your order and your first cup.</p>
+      </div>
+      <ol class="steps">
+        <li><span class="when">01</span><h3>Pick a plan</h3><p>Choose the size that fits your team. Change it whenever the office grows or shrinks.</p></li>
+        <li><span class="when">02</span><h3>We roast your order</h3><p>Your beans are roasted in a small batch just ahead of your delivery, not weeks before.</p></li>
+        <li><span class="when">Mon</span><h3>It arrives at your office</h3><p>Fresh beans land at the start of the week, ready before the first meeting.</p></li>
+      </ol>
+      <p class="manifesto">Good coffee shouldn’t be <span>another errand.</span> We show up every Monday <span>so you don’t have to think about it.</span></p>
+    </div>
+  </section>
+
+  <section id="plans">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">Plans</span>
+        <h2>Three sizes. <em>One</em> simple bill.</h2>
+        <p>Monthly, with weekly Monday delivery. Start with the plan closest to your team and move up or down as you go.</p>
+      </div>
+      <div class="plans">
+        <article class="plan">
+          <h3>Starter</h3>
+          <p class="for">For small teams getting started.</p>
+          <div class="price"><sup>$</sup><b>89</b><small>/ month</small></div>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#check"/></svg>Fresh beans every Monday</li>
+            <li><svg aria-hidden="true"><use href="#check"/></svg>Roasted in small batches</li>
+            <li><svg aria-hidden="true"><use href="#check"/></svg>Free tasting to choose your beans</li>
+          </ul>
+          <a class="btn" href="#tasting">Start with a tasting <span class="arr"><svg width="14" height="14" aria-hidden="true"><use href="#arrow"/></svg></span></a>
+        </article>
+        <article class="plan feat">
+          <span class="badge">Most popular</span>
+          <h3>Office</h3>
+          <p class="for">For growing offices that run on coffee.</p>
+          <div class="price"><sup>$</sup><b>149</b><small>/ month</small></div>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#check"/></svg>Everything in Starter</li>
+            <li><svg aria-hidden="true"><use href="#check"/></svg>More coffee for a bigger team</li>
+            <li><svg aria-hidden="true"><use href="#check"/></svg>Beans matched to how your team drinks</li>
+          </ul>
+          <a class="btn light" href="#tasting">Start with a tasting <span class="arr"><svg width="14" height="14" aria-hidden="true"><use href="#arrow"/></svg></span></a>
+        </article>
+        <article class="plan">
+          <h3>Floor</h3>
+          <p class="for">For busy floors and big teams.</p>
+          <div class="price"><sup>$</sup><b>249</b><small>/ month</small></div>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#check"/></svg>Everything in Office</li>
+            <li><svg aria-hidden="true"><use href="#check"/></svg>Our largest monthly volume</li>
+            <li><svg aria-hidden="true"><use href="#check"/></svg>Room to mix and rotate beans</li>
+          </ul>
+          <a class="btn" href="#tasting">Start with a tasting <span class="arr"><svg width="14" height="14" aria-hidden="true"><use href="#arrow"/></svg></span></a>
+        </article>
+      </div>
+      <p class="fine">Not sure which fits? Book the tasting and we’ll help you choose.</p>
+    </div>
+  </section>
+
+  <section id="tasting" class="tasting">
+    <div class="wrap">
+      <div class="panel">
+        <div>
+          <span class="label">Free tasting</span>
+          <h2>Taste it at your desk <em>first.</em></h2>
+          <p>Tell us where to find you and we’ll set up a free tasting for your team. No commitment, and no card needed.</p>
+        </div>
+        <form action="mailto:hello@fernhillroasters.com" method="post" enctype="text/plain">
+          <label>Your name<input type="text" name="name" autocomplete="name" required></label>
+          <label>Work email<input type="email" name="email" autocomplete="email" required></label>
+          <label>Company<input type="text" name="company" autocomplete="organization"></label>
+          <label>Team size
+            <select name="team-size">
+              <option>Under 10 people</option>
+              <option>10 to 30 people</option>
+              <option>30 to 100 people</option>
+              <option>More than 100</option>
+            </select>
+          </label>
+          <button class="btn clay" type="submit">Book my free tasting <span class="arr"><svg width="14" height="14" aria-hidden="true"><use href="#arrow"/></svg></span></button>
+          <p class="note">This opens your email app with the request filled in.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="#top"><svg aria-hidden="true"><use href="#leaf"/></svg>Fernhill Roasters</a>
+        <p style="margin:14px 0 0;max-width:22rem">Small-batch coffee, delivered to offices every Monday.</p>
+      </div>
+      <div class="foot-links">
+        <a href="#what">What we do</a>
+        <a href="#delivery">Delivery</a>
+        <a href="#plans">Plans</a>
+        <a href="#tasting">Free tasting</a>
+      </div>
+    </div>
+    <div class="big" aria-hidden="true">Fernhill</div>
+  </div>
+</footer>
+
+</body>
+</html>

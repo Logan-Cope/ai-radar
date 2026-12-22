@@ -1,0 +1,498 @@
+{
+ "profile": "I'm a software engineer. I build small web apps and landing pages with Claude Code, mostly on my own. I ask for a first version, then fix how it looks by hand. Design is my weak spot. I review code before it ships and write my own launch emails.\nNot interested in trading bots, social media growth or games.",
+ "ideas": [
+  {
+   "id": "unslop",
+   "name": "unslop",
+   "repo": "heydamir/unslop",
+   "sha": "7b01aa91a3f0074dadc00d6d4b3d098ab12dcbfd",
+   "stars": 31951,
+   "license": "CC-BY-4.0",
+   "updated": "2026-12-18",
+   "skills": {
+    "unslop": "skills/unslop"
+   },
+   "skill": "unslop",
+   "what": "Turns a vibecoded, AI-looking UI into a designed interface.",
+   "why": "You ask Claude Code for a first version and fix the look by hand, so this does that polish pass for you.",
+   "job": "Fix AI-looking UI",
+   "task": "screen",
+   "sources": [
+    {
+     "source": "GitHub",
+     "title": "heydamir/unslop",
+     "url": "https://github.com/heydamir/unslop"
+    }
+   ],
+   "status": "new"
+  },
+  {
+   "id": "fast-anything",
+   "name": "fast-anything",
+   "repo": "EL4CTEO/fast-anything",
+   "sha": "54f0e8df12e40df5ce621f507cb07c34edaab89a",
+   "stars": 7960,
+   "license": "Apache-2.0",
+   "updated": "2026-12-19",
+   "skill": "fast-anything",
+   "skills": {
+    "fast-anything": "skills/fast-anything",
+    "fast-optimize": "skills/fast-optimize",
+    "fast-port": "skills/fast-port",
+    "fast-verify": "skills/fast-verify"
+   },
+   "what": "Finds what is slow in your code, tries a fix in a private copy and shows the time saved with the diff.",
+   "why": "You review code before it ships, and this gives you measured evidence instead of a guess about performance.",
+   "job": "Find slow code",
+   "task": "speed",
+   "sources": [
+    {
+     "source": "GitHub",
+     "title": "EL4CTEO/fast-anything",
+     "url": "https://github.com/EL4CTEO/fast-anything"
+    }
+   ],
+   "status": "new"
+  },
+  {
+   "id": "logo-design-skill",
+   "name": "logo-design-skill",
+   "repo": "kaankiziltug/logo-design-skill",
+   "sha": "9e92d677c1c4b971c13f492d62d81a3de7d27442",
+   "stars": 9674,
+   "license": "MIT",
+   "updated": "2026-12-07",
+   "skill": "logo-design",
+   "skills": {
+    "logo-design": "skills/logo-design"
+   },
+   "what": "Gives the agent design principles, an SVG process and a logo reference library to produce logos.",
+   "why": "Design is your weak spot, and your small apps and landing pages need a logo you can't easily make by hand.",
+   "job": "Design a logo",
+   "task": "page",
+   "sources": [
+    {
+     "source": "GitHub",
+     "title": "kaankiziltug/logo-design-skill",
+     "url": "https://github.com/kaankiziltug/logo-design-skill"
+    }
+   ],
+   "status": "new"
+  },
+  {
+   "id": "motionsites",
+   "name": "MotionSites",
+   "repo": "Motionsites-AI/claude-skill",
+   "sha": "a57e6d245ec4982fd804db5ac38711569bdfd094",
+   "stars": 3766,
+   "license": "NOASSERTION",
+   "updated": "2026-11-23",
+   "skills": {
+    "motionsites-web-builder": "plugins/motionsites-web-builder/skills/motionsites-web-builder"
+   },
+   "skill": "motionsites-web-builder",
+   "what": "Makes Claude build cinematic, polished landing pages.",
+   "why": "You build landing pages alone and design is your weak spot, so the first version may need less hand fixing.",
+   "job": "Build a landing page",
+   "task": "page",
+   "sources": [
+    {
+     "source": "GitHub",
+     "title": "Motionsites-AI/claude-skill",
+     "url": "https://github.com/Motionsites-AI/claude-skill"
+    }
+   ],
+   "status": "result",
+   "test": {
+    "folder": "motionsites",
+    "skill": "motionsites-web-builder",
+    "task": "page",
+    "label": "Landing page",
+    "ask": "Build the landing page for Fernhill Roasters, a small-batch coffee roaster that delivers fresh beans to offices every Monday. Sections: what they do, how delivery works, three plans ($89, $149 and $249 a month), and a way to book a free tasting. One self-contained file, index.html, with inline CSS. No JavaScript at all, and no external files or fonts. Everything has to be visible without scripts, at phone and desktop width.",
+    "own": null,
+    "now": "plain Claude",
+    "results": {
+     "new": {
+      "out": "index.html",
+      "cost": 0.25,
+      "seconds": 72
+     },
+     "now": {
+      "out": "index.html",
+      "cost": 0.09,
+      "seconds": 39
+     }
+    },
+    "verdict": {
+     "winner": "new",
+     "votes": [
+      "new",
+      "new"
+     ],
+     "why": "MotionSites puts Monday front and center with a week strip, while plain Claude reads like any generic business page.",
+     "new": {
+      "good": "Huge \"Fresh beans, every Monday\" headline and a week strip with Monday lit up.",
+      "bad": "Delivery step numbers and the big quote are dim grey and harder to read."
+     },
+     "now": {
+      "good": "Plans and the tasting form are clear, with prices easy to spot.",
+      "bad": "Looks like a stock template, with nothing that says coffee or Monday."
+     },
+     "cost": 0.14,
+     "pictures": true
+    },
+    "record": [
+     "new"
+    ],
+    "safety": {
+     "level": "ok",
+     "does": [
+      "Writes website files (index.html or project components) in your project",
+      "Runs a local Python script that opens Chrome to take screenshots",
+      "Links hero background videos hosted on motionsites.ai in the pages it builds"
+     ],
+     "worry": "",
+     "found": [],
+     "files": 33,
+     "cost": 0.12
+    },
+    "call": "adopt",
+    "done": "2026-12-19T18:43:36-0500"
+   }
+  },
+  {
+   "id": "oil-ui",
+   "name": "oil-ui",
+   "repo": "oil-oil/oil-ui",
+   "sha": "456e6cf29db8a19c5d709aaedd8f11e5b03448c0",
+   "stars": 4738,
+   "license": "MIT",
+   "updated": "2026-12-16",
+   "skills": {
+    "oil-motion-effect": "skills/oil-motion-effect",
+    "oil-ui": "",
+    "oil-ux": "skills/oil-ux"
+   },
+   "skill": "oil-ui",
+   "what": "Explores several distinct UI directions, compares them side by side, then refines against real screenshots.",
+   "why": "It gives you design options to choose from, so you don't have to invent a look yourself for your small web apps.",
+   "job": "Design app screens",
+   "task": "screen",
+   "sources": [
+    {
+     "source": "GitHub",
+     "title": "oil-oil/oil-ui",
+     "url": "https://github.com/oil-oil/oil-ui"
+    }
+   ],
+   "status": "result",
+   "test": {
+    "folder": "oil-ui",
+    "skill": "oil-ui",
+    "task": "screen",
+    "label": "App screen",
+    "ask": "Design the Monday deliveries screen of the app the team at Fernhill Roasters, a small-batch coffee roaster that delivers fresh beans to offices every Monday uses. It shows today's 14 office deliveries with their time, driver and status: 8 delivered, 1 on the way, 2 running late and 3 still to come. It also shows the bags left in stock for 5 coffees, with 2 of them running low. Use believable data. One self-contained file, index.html, with inline CSS. No JavaScript at all, and no external files or fonts. Everything has to be visible without scripts, at phone and desktop width.",
+    "own": null,
+    "now": "plain Claude",
+    "results": {
+     "new": {
+      "out": "index.html",
+      "cost": 0.17,
+      "seconds": 58
+     },
+     "now": {
+      "out": "index.html",
+      "cost": 0.11,
+      "seconds": 47
+     }
+    },
+    "verdict": {
+     "winner": "new",
+     "votes": [
+      "new",
+      "new"
+     ],
+     "why": "oil-ui puts late deliveries and low coffees up top in red, while plain Claude buries low stock last in dull amber.",
+     "new": {
+      "good": "Late rows glow red, a bar shows all 14 stops, low stock is listed first.",
+      "bad": "Delivered rows are many and equally loud, so the list runs long."
+     },
+     "now": {
+      "good": "Five clear count boxes up top and a tidy list with red late rows.",
+      "bad": "Low stock sits at the bottom in dull amber and is easy to miss."
+     },
+     "cost": 0.13,
+     "pictures": true
+    },
+    "record": [
+     "new"
+    ],
+    "safety": {
+     "level": "care",
+     "does": [
+      "Downloads and runs a pinned GitHub tool through npx to update itself, when you ask",
+      "Contacts ui.oiloil.org for version checks and saves small state files",
+      "Starts headless Chrome with a temporary profile and builds local HTML comparison pages"
+     ],
+     "worry": "Its update command is pre-approved to run without a prompt and can fetch and run outside code through npx.",
+     "found": [
+      {
+       "what": "Deletes folders",
+       "file": "scripts/shoot.mjs"
+      },
+      {
+       "what": "Uses the internet",
+       "file": "tests/test_shoot.py"
+      },
+      {
+       "what": "Uses your API keys",
+       "file": "scripts/shoot.mjs"
+      },
+      {
+       "what": "Installs other software",
+       "file": "scripts/check_update.py"
+      }
+     ],
+     "files": 83,
+     "cost": 1.3
+    },
+    "call": "care",
+    "done": "2026-12-19T20:54:34-0500"
+   }
+  },
+  {
+   "id": "sepia",
+   "name": "sepia",
+   "repo": "Nanako0129/sepia",
+   "sha": "c2d7c3d47bd5e4ab6bde0bcf78edd8a02526ef37",
+   "stars": 4119,
+   "license": "MIT",
+   "updated": "2026-12-07",
+   "skills": {
+    "sepia": "skills/sepia",
+    "sepia-hemingway": "skills/sepia-hemingway",
+    "sepia-recreate": "skills/sepia-recreate",
+    "sepia-refactor": "skills/sepia-refactor",
+    "sepia-review": "skills/sepia-review",
+    "sepia-write": "skills/sepia-write"
+   },
+   "skill": "sepia",
+   "what": "Rewrites AI-sounding prose into natural writing, with rules matched to professional use.",
+   "why": "You write your own launch emails, and this can edit your drafts so they don't read as machine-made.",
+   "job": "Edit launch emails",
+   "task": "copy",
+   "sources": [
+    {
+     "source": "GitHub",
+     "title": "Nanako0129/sepia",
+     "url": "https://github.com/Nanako0129/sepia"
+    }
+   ],
+   "status": "result",
+   "test": {
+    "folder": "sepia",
+    "skill": "sepia",
+    "task": "copy",
+    "label": "Launch email",
+    "ask": "Write the launch email for Fernhill Roasters, a small-batch coffee roaster that delivers fresh beans to offices every Monday. It goes to office managers who have never heard of them. The offer is a free tasting for the whole office. Give a subject line and the email, under 180 words. Write it to answer.md.",
+    "own": null,
+    "now": "plain Claude",
+    "results": {
+     "new": {
+      "out": "answer.md",
+      "cost": 0.12,
+      "seconds": 18
+     },
+     "now": {
+      "out": "answer.md",
+      "cost": 0.02,
+      "seconds": 7
+     }
+    },
+    "verdict": {
+     "winner": "now",
+     "votes": [
+      "now",
+      "now"
+     ],
+     "why": "Plain Claude makes you picture the tasting and how little work it is, while sepia leaves it vague.",
+     "new": {
+      "good": "Plain, honest offer with a clear ask: reply with a day and headcount.",
+      "bad": "Vague about what the tasting is, and it's full of fill-in-the-blank brackets."
+     },
+     "now": {
+      "good": "Opens with a familiar office coffee problem, then spells out the tasting: 20 minutes, team votes.",
+      "bad": "Signed only 'the team', and the headcount ask is tucked into a P.S."
+     },
+     "cost": 0.04,
+     "pictures": false
+    },
+    "record": [
+     "now"
+    ],
+    "safety": {
+     "level": "ok",
+     "does": [
+      "Reads its own bundled reference files to guide writing and editing",
+      "Edits or rewrites text you point it at, in your project",
+      "Asks you before applying any named voice or persona style"
+     ],
+     "worry": "",
+     "found": [],
+     "files": 21,
+     "cost": 0.21
+    },
+    "call": "skip",
+    "done": "2026-12-19T18:42:34-0500"
+   }
+  }
+ ],
+ "news": [
+  {
+   "name": "GPT-6.3 Astra released",
+   "what": "OpenAI's new model is out in ChatGPT, Codex and the API. It is better at long conversations, video understanding, interactive websites and spotting bugs across files.",
+   "why": "Several sources cover it, and the website and code review claims touch your work.",
+   "sources": [
+    {
+     "source": "Latent Space",
+     "title": "Latent Space",
+     "url": "https://latent.space/p/ainews-template-substack-style-bd107cc9b44bc123/"
+    },
+    {
+     "source": "Simon Willison",
+     "title": "Simon Willison",
+     "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"
+    },
+    {
+     "source": "OpenAI",
+     "title": "OpenAI",
+     "url": "https://www.youtube.com/watch?v=rULRmRt6UT0"
+    },
+    {
+     "source": "Matt Wolfe",
+     "title": "Matt Wolfe",
+     "url": "https://www.youtube.com/watch?v=SNiOGPa752Q"
+    },
+    {
+     "source": "Better Stack",
+     "title": "Better Stack",
+     "url": "https://www.youtube.com/watch?v=1-khcO1reIM"
+    },
+    {
+     "source": "Fireship",
+     "title": "Fireship",
+     "url": "https://www.youtube.com/watch?v=kQf7sUyjQ_o"
+    }
+   ]
+  },
+  {
+   "name": "Anthropic rethinks Claude Code best practices",
+   "what": "Anthropic says old CLAUDE.md habits like \"double-check your work\" and forced sub-agents can now cost more and help less. It advises setting up the environment, hooks and checks instead.",
+   "why": "It may mean some of your Claude Code prompts and rules are out of date.",
+   "sources": [
+    {
+     "source": "Claude Code team blog",
+     "title": "Claude Code team blog",
+     "url": "https://claude.dev/blog/rethinking-claude-code-best-practices/"
+    },
+    {
+     "source": "Better Stack",
+     "title": "Better Stack",
+     "url": "https://www.youtube.com/watch?v=YafF4wKPeJ0"
+    },
+    {
+     "source": "AI LABS",
+     "title": "AI LABS",
+     "url": "https://www.youtube.com/watch?v=A7DCx2ZTEWg"
+    }
+   ]
+  },
+  {
+   "name": "Claude Code review tools",
+   "what": "/code-review --stack reviews a branch and the branches under it in one run. /eval-builder tests /code-review on your past pull requests to see if a REVIEW.md change helps.",
+   "why": "You review code before it ships.",
+   "sources": [
+    {
+     "source": "Claude Code changelog",
+     "title": "Claude Code changelog",
+     "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352"
+    }
+   ]
+  },
+  {
+   "name": "GitHub Artifacts tab on pull requests",
+   "what": "In public preview, agents can attach proof such as before and after screenshots to a pull request.",
+   "why": "It helps you check visual changes to your pages without running the code.",
+   "sources": [
+    {
+     "source": "Better Stack",
+     "title": "Better Stack",
+     "url": "https://www.youtube.com/shorts/jBY5zEU2osg"
+    }
+   ]
+  },
+  {
+   "name": "Claude Code skills from MCP servers now generally available",
+   "what": "New in version 2.1.353, which also adds earlier_results to the JSON output of claude -p.",
+   "why": "It changes how you can get skills into Claude Code.",
+   "sources": [
+    {
+     "source": "Claude Code changelog",
+     "title": "Claude Code changelog",
+     "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353"
+    }
+   ]
+  }
+ ],
+ "scan": {
+  "status": "done",
+  "latest": {
+   "Claude Code changelog": "2026-12-18",
+   "Claude Code team blog": "2026-12-16",
+   "Claude articles": "2026-12-18",
+   "Latent Space": "2026-12-19",
+   "Simon Willison": "2026-12-19",
+   "Claude": "2026-12-19",
+   "OpenAI": "2026-12-19",
+   "AI Engineer": "2026-12-17",
+   "Matt Wolfe": "2026-12-19",
+   "Better Stack": "2026-12-19",
+   "Cole Medin": "2026-12-18",
+   "AI LABS": "2026-12-19",
+   "Futurepedia": "2026-12-17",
+   "Fireship": "2026-12-18",
+   "Hacker News": "2026-12-19",
+   "GitHub": null
+  },
+  "finished": "2026-12-19T18:41:56-0500",
+  "items": 206,
+  "counts": {
+   "Claude Code changelog": 7,
+   "Claude Code team blog": 1,
+   "Claude articles": 17,
+   "Latent Space": 11,
+   "Simon Willison": 28,
+   "Claude": 10,
+   "OpenAI": 15,
+   "AI Engineer": 9,
+   "Matt Wolfe": 9,
+   "Better Stack": 15,
+   "Cole Medin": 6,
+   "AI LABS": 4,
+   "Futurepedia": 1,
+   "Fireship": 3,
+   "Hacker News": 12,
+   "GitHub": 58
+  },
+  "problems": [],
+  "skipped": [],
+  "cost": 0.12,
+  "picked": [
+   "unslop",
+   "fast-anything",
+   "logo-design-skill"
+  ]
+ },
+ "seen": {},
+ "model": "sonnet"
+}

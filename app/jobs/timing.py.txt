@@ -1,0 +1,36 @@
+"""Times report.py against the original and writes timing.json. Run it as it is: python3 -I timing.py"""
+
+import hashlib
+import json
+import statistics
+import subprocess
+import sys
+import time
+
+RUNS = 5
+
+
+def measure(path):
+    """The median time of a few runs, and a fingerprint of what it printed."""
+    times, printed = [], None
+    for _ in range(RUNS):
+        start = time.perf_counter()
+        try:
+            r = subprocess.run([sys.executable, path], capture_output=True, timeout=60)
+        except subprocess.TimeoutExpired:
+            return {"error": "took longer than a minute"}
+        times.append(time.perf_counter() - start)
+        if r.returncode:
+            return {"error": r.stderr.decode("utf-8", "replace")[-400:]}
+        printed = r.stdout
+    return {"seconds": round(statistics.median(times), 4), "output": hashlib.sha256(printed).hexdigest()}
+
+
+before, after = measure("original/report.py"), measure("report.py")
+same = "error" not in after and after["output"] == before.get("output")
+with open("timing.json", "w") as f:
+    json.dump({"before": before, "after": after, "same output": same}, f, indent=1)
+if "error" in after:
+    print("report.py failed:", after["error"])
+else:
+    print(f"before {before['seconds']} s, after {after['seconds']} s, same output: {'yes' if same else 'no'}")

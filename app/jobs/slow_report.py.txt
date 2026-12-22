@@ -1,0 +1,59 @@
+"""Monthly report for a small coffee roaster: who ordered the most, and what sold each month."""
+
+MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+COFFEES = ["Fernhill Blend", "Ridge Decaf", "Morning Gold", "Low Road", "Kettle Black"]
+
+
+def customers(count=900):
+    """The offices that buy from us. Made up, but the same every run."""
+    seed, out = 11, []
+    for n in range(count):
+        seed = (seed * 1103515245 + 12345) % 2**31
+        out.append({"id": n, "name": f"Office {n:03d}", "price": 14 + seed % 9})
+    return out
+
+
+def orders(count=40000, people=900):
+    seed, out = 7, []
+    for n in range(count):
+        seed = (seed * 1103515245 + 12345) % 2**31
+        out.append(
+            {
+                "id": n,
+                "customer": seed % people,
+                "month": seed // people % 12,
+                "coffee": COFFEES[seed // 10800 % len(COFFEES)],
+                "bags": 1 + seed // 54000 % 6,
+            }
+        )
+    return out
+
+
+def report():
+    people = customers()
+    spent, months = {}, {}
+    for order in orders():
+        buyer = [c for c in people if c["id"] == order["customer"]][0]
+        spent[buyer["name"]] = spent.get(buyer["name"], 0) + order["bags"] * buyer["price"]
+        key = (order["month"], order["coffee"])
+        months[key] = months.get(key, 0) + order["bags"]
+    ranked = []
+    for name in spent:
+        place = 1 + sum(1 for other in spent.values() if other > spent[name])
+        ranked.append((place, name, spent[name]))
+    lines = ["Top 10 offices"]
+    for place, name, total in sorted(ranked)[:10]:
+        lines.append(f"{place:>3}. {name}  ${total:,}")
+    lines.append("")
+    lines.append("Bags by month")
+    for m, month in enumerate(MONTHS):
+        best = max(COFFEES, key=lambda coffee: (months.get((m, coffee), 0), coffee))
+        total = sum(months.get((m, coffee), 0) for coffee in COFFEES)
+        lines.append(f"{month}  {total:>5} bags, most {best}")
+    lines.append("")
+    lines.append(f"All offices  ${sum(spent.values()):,}")
+    return "\n".join(lines)
+
+
+if __name__ == "__main__":
+    print(report())

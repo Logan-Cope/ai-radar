@@ -1,0 +1,22 @@
+{
+  "feeds": [
+    {"name": "Claude Code changelog", "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/feed.xml"},
+    {"name": "Claude Code team blog", "url": "https://claude.dev/rss.xml"},
+    {"name": "Claude articles", "url": "https://claude.com/resources/articles/rss.xml"},
+    {"name": "Latent Space", "url": "https://latent.space/rss.xml"},
+    {"name": "Simon Willison", "url": "https://simonwillison.net/atom/everything/"}
+  ],
+  "youtube": [
+    {"name": "Claude", "id": "UCV03SRZXJEz-hchIAogeJOg"},
+    {"name": "OpenAI", "id": "UCXZCJLdBC09xxGZ6gcdrc6A"},
+    {"name": "AI Engineer", "id": "UCLKPca3kwwd-B59HNr-_lvA"},
+    {"name": "Matt Wolfe", "id": "UChpleBmo18P08aKCIgti38g"},
+    {"name": "Better Stack", "id": "UCkVfrGwV-iG9bSsgCbrNPxQ"},
+    {"name": "Cole Medin", "id": "UCMwVTLZIRRUyyVrkjDpn4pA"},
+    {"name": "AI LABS", "id": "UCelfWQr9sXVMTvBzviPGlFw"},
+    {"name": "Futurepedia", "id": "UC_RovKmk0OCbuZjA8f08opw"},
+    {"name": "Fireship", "id": "UCsBjURrPoezykLs9EqgamOA"}
+  ],
+  "hacker_news": ["claude code", "agent skill", "mcp server"],
+  "github": ["topic:claude-skills", "topic:agent-skills", "claude skill in:name,description"]
+}

@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monday deliveries · Fernhill Roasters</title>
+<style>
+:root{
+  --canvas:#f3eee4;
+  --surface:#fbf8f2;
+  --sunk:#ebe4d6;
+  --ink:#2b211a;
+  --ink-2:#6b5d51;
+  --line:#ddd3c1;
+  --fern:#3f6b4b;
+  --fern-bg:#e1ebdc;
+  --late:#b4421f;
+  --late-bg:#f6e0d5;
+  --way:#2b211a;
+  --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --r:10px;
+}
+*{box-sizing:border-box}
+html{background:var(--canvas)}
+body{margin:0;font-family:var(--sans);color:var(--ink);font-size:15px;line-height:1.4;font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 40px}
+
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;margin-bottom:14px}
+h1{font-family:var(--serif);font-weight:700;font-size:28px;line-height:1.1;margin:0;letter-spacing:-.01em}
+.brand{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--fern);font-weight:700;margin:0 0 4px}
+.asof{color:var(--ink-2);font-size:14px;margin:0}
+.asof b{color:var(--ink)}
+
+/* progress summary */
+.summary{background:var(--surface);border-radius:var(--r);padding:14px 16px 16px;margin-bottom:20px}
+.bar{display:flex;gap:3px;margin-bottom:12px}
+.bar i{flex:1;height:10px;border-radius:3px;background:var(--sunk);box-shadow:inset 0 0 0 1.5px var(--line)}
+.bar i.d{background:var(--fern);box-shadow:none}
+.bar i.l{background:var(--late);box-shadow:none}
+.bar i.w{background:var(--ink);box-shadow:none}
+.counts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0;padding:0;list-style:none}
+.counts li{display:flex;flex-direction:column}
+.counts strong{font-family:var(--serif);font-size:30px;line-height:1;font-weight:700}
+.counts span{font-size:13px;color:var(--ink-2);margin-top:4px}
+.counts .c-late strong{color:var(--late)}
+.counts .c-done strong{color:var(--fern)}
+
+.layout{display:grid;grid-template-columns:1fr;gap:24px}
+@media(min-width:960px){
+  .wrap{padding:32px 32px 56px}
+  .layout{grid-template-columns:minmax(0,1fr) 320px;gap:32px;align-items:start}
+  h1{font-size:36px}
+  aside{position:sticky;top:24px}
+}
+
+h2{font-family:var(--serif);font-size:20px;margin:0 0 10px;font-weight:700}
+h2 small{font-family:var(--sans);font-weight:400;font-size:13px;color:var(--ink-2);margin-left:8px}
+
+/* deliveries */
+.list{list-style:none;margin:0;padding:0;background:var(--surface);border-radius:var(--r);overflow:hidden}
+.row{display:grid;grid-template-columns:56px 1fr auto;grid-template-areas:"time who status" "time meta status";gap:1px 12px;padding:12px 14px;border-top:1px solid var(--line);align-items:center}
+.row:first-child{border-top:0}
+.time{grid-area:time;font-weight:700;font-size:16px}
+.who{grid-area:who;font-weight:600;min-width:0}
+.meta{grid-area:meta;color:var(--ink-2);font-size:13px;min-width:0}
+.status{grid-area:status;justify-self:end;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.status small{font-size:12.5px;color:var(--ink-2)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:3px 10px 3px 8px;border-radius:99px;white-space:nowrap}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.p-done{background:var(--fern-bg);color:var(--fern)}
+.p-late{background:var(--late);color:#fff}
+.p-way{background:var(--way);color:#fff}
+.p-way::before{animation:pulse 1.6s ease-in-out infinite}
+.p-next{background:transparent;color:var(--ink-2);box-shadow:inset 0 0 0 1.5px var(--line)}
+.p-next::before{background:transparent;box-shadow:inset 0 0 0 1.5px currentColor}
+@keyframes pulse{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.p-way::before{animation:none}}
+
+.row.late{background:var(--late-bg);box-shadow:inset 4px 0 0 var(--late)}
+.row.late .time{color:var(--late)}
+.row.way{box-shadow:inset 4px 0 0 var(--ink);background:#fff}
+.row.done .who{font-weight:500}
+.row.done .time{color:var(--ink-2);font-weight:600}
+.now{display:flex;align-items:center;gap:10px;padding:6px 14px;background:var(--ink);color:#f3eee4;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+.now::after{content:"";flex:1;height:1px;background:#f3eee466}
+.drv{display:inline-flex;align-items:center;gap:5px}
+.drv::before{content:attr(data-i);width:18px;height:18px;border-radius:50%;background:var(--sunk);color:var(--ink);font-size:10px;font-weight:700;display:inline-grid;place-items:center}
+
+@media(min-width:700px){
+  .row{grid-template-columns:64px minmax(0,1fr) 150px 190px;grid-template-areas:"time who drv status" "time meta drv status";padding:12px 18px;gap:1px 16px}
+  .drvcell{grid-area:drv}
+  .meta .drv{display:none}
+}
+@media(max-width:699.98px){.drvcell{display:none}}
+
+/* stock */
+.stock{list-style:none;margin:0;padding:0;background:var(--surface);border-radius:var(--r)}
+.stock li{padding:13px 16px;border-top:1px solid var(--line)}
+.stock li:first-child{border-top:0}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.name{font-weight:600}
+.name small{display:block;font-weight:400;color:var(--ink-2);font-size:12.5px}
+.qty{font-family:var(--serif);font-size:24px;font-weight:700;line-height:1;white-space:nowrap}
+.qty small{font-family:var(--sans);font-size:12px;font-weight:400;color:var(--ink-2)}
+.meter{height:6px;background:var(--sunk);border-radius:3px;margin-top:9px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--fern);border-radius:3px}
+.stock .low .meter i{background:var(--late)}
+.stock .low .qty{color:var(--late)}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--late);color:#fff;padding:2px 7px;border-radius:4px;margin-top:5px}
+.note{color:var(--ink-2);font-size:12.5px;margin:10px 2px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div>
+    <p class="brand">Fernhill Roasters</p>
+    <h1>Monday deliveries</h1>
+  </div>
+  <p class="asof">Mon 14 Dec · <b>11:42</b> · 3 drivers out</p>
+</header>
+
+<section class="summary" aria-label="Progress today">
+  <div class="bar" aria-hidden="true">
+    <i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i>
+    <i class="l"></i><i class="l"></i><i class="w"></i><i></i><i></i><i></i>
+  </div>
+  <ul class="counts">
+    <li class="c-done"><strong>8</strong><span>Delivered</span></li>
+    <li><strong>1</strong><span>On the way</span></li>
+    <li class="c-late"><strong>2</strong><span>Running late</span></li>
+    <li><strong>3</strong><span>Still to come</span></li>
+  </ul>
+</section>
+
+<div class="layout">
+<main>
+  <h2>Today’s route <small>14 offices · 8 of 14 done</small></h2>
+  <ul class="list">
+
+    <li class="row done">
+      <span class="time">07:30</span>
+      <span class="who">Halvorsen &amp; Pike Architects</span>
+      <span class="meta">12 Alder St · 6 bags<span class="drv" data-i="M"> Marcus</span></span>
+      <span class="drvcell"><span class="drv" data-i="M">Marcus</span></span>
+      <span class="status"><span class="pill p-done">Delivered</span><small>at 07:34</small></span>
+    </li>
+    <li class="row done">
+      <span class="time">07:45</span>
+      <span class="who">Brightwater Dental</span>
+      <span class="meta">3 Quay Row · 4 bags<span class="drv" data-i="P"> Priya</span></span>
+      <span class="drvcell"><span class="drv" data-i="P">Priya</span></span>
+      <span class="status"><span class="pill p-done">Delivered</span><small>at 07:41</small></span>
+    </li>
+    <li class="row done">
+      <span class="time">08:00</span>
+      <span class="who">Kiln Street Studios</span>
+      <span class="meta">88 Kiln St · 3 bags<span class="drv" data-i="T"> Tomás</span></span>
+      <span class="drvcell"><span class="drv" data-i="T">Tomás</span></span>
+      <span class="status"><span class="pill p-done">Delivered</span><small>at 08:06</small></span>
+    </li>
+    <li class="row done">
+      <span class="time">08:20</span>
+      <span class="who">Northgate Credit Union</span>
+      <span class="meta">1 Northgate Sq · 8 bags<span class="drv" data-i="M"> Marcus</span></span>
+      <span class="drvcell"><span class="drv" data-i="M">Marcus</span></span>
+      <span class="status"><span class="pill p-done">Delivered</span><small>at 08:22</small></span>
+    </li>
+    <li class="row done">
+      <span class="time">08:45</span>
+      <span class="who">Lumen Legal LLP</span>
+      <span class="meta">40 Chancery Ln · 5 bags<span class="drv" data-i="P"> Priya</span></span>
+      <span class="drvcell"><span class="drv" data-i="P">Priya</span></span>
+      <span class="status"><span class="pill p-done">Delivered</span><small>at 08:49</small></span>
+    </li>
+    <li class="row done">
+      <span class="time">09:15</span>
+      <span class="who">Oakline Software</span>
+      <span class="meta">Unit 6, Mill Yard · 10 bags<span class="drv" data-i="T"> Tomás</span></span>
+      <span class="drvcell"><span class="drv" data-i="T">Tomás</span></span>
+      <span class="status"><span class="pill p-done">Delivered</span><small>at 09:12</small></span>
+    </li>
+    <li class="row done">
+      <span class="time">09:40</span>
+      <span class="who">St Anne’s Library Annex</span>
+      <span class="meta">9 Orchard Rd · 2 bags<span class="drv" data-i="M"> Marcus</span></span>
+      <span class="drvcell"><span class="drv" data-i="M">Marcus</span></span>
+      <span class="status"><span class="pill p-done">Delivered</span><small>at 09:47</small></span>
+    </li>
+    <li class="row done">
+      <span class="time">10:05</span>
+      <span class="who">Tidewell Physio</span>
+      <span class="meta">22 Harbour Wk · 3 bags<span class="drv" data-i="P"> Priya</span></span>
+      <span class="drvcell"><span class="drv" data-i="P">Priya</span></span>
+      <span class="status"><span class="pill p-done">Delivered</span><small>at 10:03</small></span>
+    </li>
+
+    <li class="row late">
+      <span class="time">10:30</span>
+      <span class="who">Marlow &amp; Finch Accountants</span>
+      <span class="meta">17 Bridge St · 4 bags<span class="drv" data-i="T"> Tomás</span></span>
+      <span class="drvcell"><span class="drv" data-i="T">Tomás</span></span>
+      <span class="status"><span class="pill p-late">Running late</span><small>New ETA 11:55 · +85 min</small></span>
+    </li>
+    <li class="row late">
+      <span class="time">11:00</span>
+      <span class="who">Greyfriars Print Co.</span>
+      <span class="meta">5 Foundry Ln · 6 bags<span class="drv" data-i="M"> Marcus</span></span>
+      <span class="drvcell"><span class="drv" data-i="M">Marcus</span></span>
+      <span class="status"><span class="pill p-late">Running late</span><small>New ETA 12:10 · +70 min</small></span>
+    </li>
+    <li class="row way">
+      <span class="time">11:30</span>
+      <span class="who">Pemberton Health Clinic</span>
+      <span class="meta">61 Elm Pk Rd · 7 bags<span class="drv" data-i="P"> Priya</span></span>
+      <span class="drvcell"><span class="drv" data-i="P">Priya</span></span>
+      <span class="status"><span class="pill p-way">On the way</span><small>ETA 11:50</small></span>
+    </li>
+
+    <li class="now" aria-hidden="true">Now · 11:42</li>
+
+    <li class="row">
+      <span class="time">13:00</span>
+      <span class="who">Ashdown Co-working</span>
+      <span class="meta">2 Gasworks Ct · 12 bags<span class="drv" data-i="M"> Marcus</span></span>
+      <span class="drvcell"><span class="drv" data-i="M">Marcus</span></span>
+      <span class="status"><span class="pill p-next">Still to come</span><small>Due 13:00</small></span>
+    </li>
+    <li class="row">
+      <span class="time">14:00</span>
+      <span class="who">Wren &amp; Co Design</span>
+      <span class="meta">30 Penny Arcade · 4 bags<span class="drv" data-i="P"> Priya</span></span>
+      <span class="drvcell"><span class="drv" data-i="P">Priya</span></span>
+      <span class="status"><span class="pill p-next">Still to come</span><small>Due 14:00</small></span>
+    </li>
+    <li class="row">
+      <span class="time">15:15</span>
+      <span class="who">Copperfield Veterinary</span>
+      <span class="meta">14 Tanners Hill · 3 bags<span class="drv" data-i="T"> Tomás</span></span>
+      <span class="drvcell"><span class="drv" data-i="T">Tomás</span></span>
+      <span class="status"><span class="pill p-next">Still to come</span><small>Due 15:15</small></span>
+    </li>
+  </ul>
+</main>
+
+<aside>
+  <h2>Bags in stock <small>2 running low</small></h2>
+  <ul class="stock">
+    <li class="low">
+      <div class="top"><span class="name">Ethiopia Guji Natural<small>Light roast · single origin</small></span><span class="qty">7 <small>bags</small></span></div>
+      <div class="meter"><i style="width:17%"></i></div>
+      <span class="tag">Running low</span>
+    </li>
+    <li class="low">
+      <div class="top"><span class="name">Brazil Decaf<small>Medium roast · Swiss Water</small></span><span class="qty">4 <small>bags</small></span></div>
+      <div class="meter"><i style="width:17%"></i></div>
+      <span class="tag">Running low</span>
+    </li>
+    <li>
+      <div class="top"><span class="name">Fernhill House Blend<small>Medium roast · office favourite</small></span><span class="qty">46 <small>bags</small></span></div>
+      <div class="meter"><i style="width:77%"></i></div>
+    </li>
+    <li>
+      <div class="top"><span class="name">Colombia Huila<small>Medium roast · single origin</small></span><span class="qty">31 <small>bags</small></span></div>
+      <div class="meter"><i style="width:62%"></i></div>
+    </li>
+    <li>
+      <div class="top"><span class="name">Sumatra Mandheling<small>Dark roast · single origin</small></span><span class="qty">22 <small>bags</small></span></div>
+      <div class="meter"><i style="width:55%"></i></div>
+    </li>
+  </ul>
+  <p class="note">Bar shows stock against each coffee’s usual Monday starting level. Low means under 20%.</p>
+</aside>
+</div>
+
+</div>
+</body>
+</html>

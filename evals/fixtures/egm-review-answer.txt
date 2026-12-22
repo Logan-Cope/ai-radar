@@ -1,0 +1,81 @@
+# Review of `orders.py`
+
+**This is not an EGM Goldfish review.** `tool/SKILL.md` reviews design documents using separate reviewers. It says to stop if no subagent tool exists, and none is available here. The reviewer and standards files it points to are also missing from `tool/`. Since you asked for the findings, I reviewed the code myself in one pass. For the full tool, see https://egm.dev/install.
+
+Nothing was run. The findings come from reading the code.
+
+## 🔴 Blockers
+
+### 1. Line 38: a failed payment is reported as success
+**What goes wrong:** the gateway is down and all 3 attempts raise. `charge()` returns `True`, so a caller that trusts it ships a $149 team order that was never paid for. `attempts=0` also returns `True` without trying.
+
+**Fix:** raise after the last failure, for example `raise PaymentError("charge failed") from last_error`. Keep the exception from the loop in `last_error`, and define `PaymentError`.
+
+### 2. Line 14: SQL injection through `email`
+**What goes wrong:** `email = "' OR '1'='1"` matches every row and returns the first customer's ID, plan and credit. Crafted conditions can also be used to read other data in the database, one answer at a time. An ordinary address such as `o'brien@example.com` raises a syntax error.
+
+**Fix:**
+```python
+row = db.execute(
+    "SELECT id, plan, credit FROM customers WHERE email = ?", (email,)
+).fetchone()
+```
+
+### 3. Lines 42–43: cancellation is never saved
+**What goes wrong:** `cancel(42)` runs the `UPDATE`, then returns without committing. With the default `sqlite3` settings the change is rolled back when the connection is discarded. The customer believes they cancelled, but their plan stays active and can still be billed.
+
+**Fix:**
+```python
+from contextlib import closing
+
+with closing(connect()) as db, db:   # commits on success, then closes
+    db.execute("UPDATE customers SET plan = NULL WHERE id = ?", (customer_id,))
+```
+`find_customer` should close its connection too.
+
+### 4. Line 27: `WELCOME10` gives 90% off instead of 10%
+**What goes wrong:** a small plan with no extras or credit costs `8.9` instead of `80.1`.
+
+**Fix:** `total *= 0.9`
+
+### 5. Lines 33–37: retries can charge a customer more than once
+**What goes wrong:** the gateway takes $89, but the response times out. The loop sends the charge again, up to 3 charges in total. This happens unless the gateway removes duplicates itself, which this call gives it no key to do. `except Exception` also retries card declines and programming errors.
+
+**Fix:** send the same idempotency key on every attempt, one key per order and billing period, using whatever parameter your gateway supports. Retry only its temporary errors. Without idempotency support, do not retry after a timeout until you have checked whether the charge went through.
+
+### 6. Lines 48–50: active orders drop off the delivery route
+**What goes wrong:** removing from a list while looping over it skips the next item. With `[cancelled A, active B]`, A is removed, B is never visited and the route is empty. B gets no coffee. The caller's list is also changed.
+
+**Fix:**
+```python
+return sorted(o["address"] for o in orders if o["status"] != "cancelled")
+```
+
+## 🟡 Major
+
+### 7. Line 18: "today" is frozen when the program starts
+**What goes wrong:** `datetime.now()` in the signature is evaluated once, at import. A service started on Wednesday 16 December 2026 keeps returning Monday 21 December, even when called on 23 December.
+
+**Fix:**
+```python
+def next_delivery(today=None):
+    today = today or datetime.now()
+```
+Also decide what a Monday order should get. The code returns the same day, even if that day's delivery has already left.
+
+### 8. Line 28: the total can be negative
+**What goes wrong:** a small plan (89) with 100 credit gives `-11`. Depending on the gateway, this fails (and line 38 then reports success) or pays money to the customer.
+
+**Fix:** `total = max(total - customer["credit"], 0)`. Skip the gateway call when the total is 0, and keep the unused 11 as credit. This file never reduces stored credit, so check that other code does. If none does, the same credit applies every month.
+
+### 9. Lines 15 and 25: unknown and cancelled customers crash
+**What goes wrong:** an unknown email makes `row` `None`, so line 15 raises `TypeError`. A cancelled customer has `plan = NULL`, so `monthly_total` raises `KeyError: None`. This will start happening once finding 3 is fixed.
+
+**Fix:** return `None` or raise `CustomerNotFound` when there is no row, and have callers handle it. Do not bill customers whose plan is `None`.
+
+## 🟢 Nit
+
+### 10. Line 9: the database path depends on the working directory
+**What goes wrong:** a cron job started from another folder creates a new, empty `orders.db` there and fails with `no such table: customers`.
+
+**Fix:** use a configured path, or `Path(__file__).with_name("orders.db")` if the database sits next to the code.

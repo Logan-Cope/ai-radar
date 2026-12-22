@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monday deliveries · Fernhill Roasters</title>
+<style>
+  :root {
+    --bg: #f5efe4;
+    --card: #fffdf8;
+    --ink: #2a1d15;
+    --muted: #6a5a4e;
+    --line: #e1d6c4;
+    --green: #2b6a38;
+    --green-bg: #e3f0e2;
+    --blue: #1d5b86;
+    --blue-bg: #dcebf6;
+    --red: #a3301c;
+    --red-bg: #fbe3dd;
+    --grey: #5d4f44;
+    --grey-bg: #ece4d6;
+    --amber: #8a5a00;
+    --amber-bg: #fcefc9;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.45 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 16px 40px; }
+  header { margin-bottom: 18px; }
+  .brand { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 1.9rem; line-height: 1.15; margin: 4px 0 2px; }
+  .sub { color: var(--muted); margin: 0; }
+
+  .summary { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 0 0 22px; padding: 0; list-style: none; }
+  .summary li { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; border-top: 4px solid var(--grey); }
+  .summary .n { font-family: Georgia, serif; font-size: 2rem; line-height: 1; display: block; }
+  .summary .l { font-size: .85rem; color: var(--muted); }
+  .summary .s-del { border-top-color: var(--green); }
+  .summary .s-way { border-top-color: var(--blue); }
+  .summary .s-late { border-top-color: var(--red); }
+  .summary .s-next { border-top-color: var(--grey); }
+  .summary .total { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 10px; border-top-color: var(--ink); }
+  .summary .total .n { font-size: 1.5rem; }
+
+  .layout { display: grid; gap: 20px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  h2 { font-family: Georgia, serif; font-size: 1.25rem; margin: 0 0 12px; }
+  h2 small { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-size: .85rem; font-weight: 400; color: var(--muted); margin-left: 6px; }
+
+  .deliveries { list-style: none; margin: 0; padding: 0; }
+  .d {
+    display: grid;
+    grid-template-columns: 4.2rem 1fr auto;
+    grid-template-areas: "time name status" "time meta meta";
+    column-gap: 12px; row-gap: 2px;
+    padding: 12px 0 12px 10px;
+    border-top: 1px solid var(--line);
+    border-left: 4px solid transparent;
+  }
+  .d:first-child { border-top: 0; }
+  .d.late { border-left-color: var(--red); background: linear-gradient(90deg, var(--red-bg), transparent 70%); }
+  .d.way { border-left-color: var(--blue); }
+  .time { grid-area: time; font-variant-numeric: tabular-nums; font-weight: 700; font-size: 1.05rem; }
+  .time span { display: block; font-weight: 400; font-size: .75rem; color: var(--muted); }
+  .name { grid-area: name; font-weight: 600; }
+  .meta { grid-area: meta; font-size: .88rem; color: var(--muted); }
+  .meta b { color: var(--ink); font-weight: 600; }
+  .status { grid-area: status; justify-self: end; align-self: start; }
+
+  .chip { display: inline-flex; align-items: center; gap: 5px; font-size: .8rem; font-weight: 700; padding: 3px 10px 3px 8px; border-radius: 999px; white-space: nowrap; }
+  .chip i { font-style: normal; }
+  .c-del { background: var(--green-bg); color: var(--green); }
+  .c-way { background: var(--blue-bg); color: var(--blue); }
+  .c-late { background: var(--red-bg); color: var(--red); border: 1px solid var(--red); }
+  .c-next { background: var(--grey-bg); color: var(--grey); }
+  .c-low { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber); }
+
+  .stock { list-style: none; margin: 0; padding: 0; }
+  .stock li { padding: 12px 0; border-top: 1px solid var(--line); }
+  .stock li:first-child { border-top: 0; padding-top: 0; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .coffee { font-weight: 600; }
+  .origin { display: block; font-size: .82rem; color: var(--muted); font-weight: 400; }
+  .count { font-family: Georgia, serif; font-size: 1.4rem; line-height: 1; }
+  .count small { font-family: inherit; font-size: .78rem; color: var(--muted); }
+  .bar { height: 8px; background: var(--grey-bg); border-radius: 4px; margin: 8px 0 4px; overflow: hidden; }
+  .bar span { display: block; height: 100%; background: var(--green); border-radius: 4px; }
+  .low .bar span { background: var(--amber); }
+  .note { font-size: .8rem; color: var(--muted); margin: 0; }
+  .low .note { color: var(--amber); font-weight: 600; }
+  .foot { margin: 14px 0 0; font-size: .8rem; color: var(--muted); }
+
+  @media (min-width: 560px) {
+    .summary { grid-template-columns: repeat(4, 1fr); }
+    .summary .total { grid-column: 1 / -1; }
+  }
+  @media (min-width: 900px) {
+    .wrap { padding: 32px 28px 56px; }
+    h1 { font-size: 2.4rem; }
+    header { display: flex; justify-content: space-between; align-items: flex-end; }
+    .summary { grid-template-columns: 1.1fr repeat(4, 1fr); }
+    .summary .total { grid-column: auto; display: block; }
+    .summary .total .n { font-size: 2rem; }
+    .layout { grid-template-columns: minmax(0, 1.8fr) minmax(280px, 1fr); align-items: start; }
+    .d { grid-template-columns: 4.5rem minmax(0, 1.6fr) minmax(0, 1fr) 9.5rem; grid-template-areas: "time name meta status"; align-items: center; }
+    .status { align-self: center; }
+    .meta { font-size: .9rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="brand">Fernhill Roasters · Office rounds</div>
+      <h1>Monday deliveries</h1>
+      <p class="sub">Monday 21 December 2026 · Status as of 11:40</p>
+    </div>
+  </header>
+
+  <ul class="summary" aria-label="Delivery summary">
+    <li class="total"><span class="n">14</span><span class="l">deliveries today</span></li>
+    <li class="s-del"><span class="n">8</span><span class="l">Delivered</span></li>
+    <li class="s-way"><span class="n">1</span><span class="l">On the way</span></li>
+    <li class="s-late"><span class="n">2</span><span class="l">Running late</span></li>
+    <li class="s-next"><span class="n">3</span><span class="l">Still to come</span></li>
+  </ul>
+
+  <div class="layout">
+    <section aria-labelledby="dh">
+      <h2 id="dh">Today’s route <small>14 stops · 3 drivers</small></h2>
+      <ul class="deliveries">
+        <li class="d">
+          <div class="time">07:30<span>due</span></div>
+          <div class="name">Alder &amp; Finch Architects</div>
+          <div class="meta">Driver <b>Priya</b> · 3 bags</div>
+          <div class="status"><span class="chip c-del"><i aria-hidden="true">✓</i> Delivered 07:26</span></div>
+        </li>
+        <li class="d">
+          <div class="time">07:45<span>due</span></div>
+          <div class="name">Brightwater Credit Union</div>
+          <div class="meta">Driver <b>Marcus</b> · 4 bags</div>
+          <div class="status"><span class="chip c-del"><i aria-hidden="true">✓</i> Delivered 07:48</span></div>
+        </li>
+        <li class="d">
+          <div class="time">08:00<span>due</span></div>
+          <div class="name">Calloway Dental</div>
+          <div class="meta">Driver <b>Dee</b> · 2 bags</div>
+          <div class="status"><span class="chip c-del"><i aria-hidden="true">✓</i> Delivered 07:59</span></div>
+        </li>
+        <li class="d">
+          <div class="time">08:20<span>due</span></div>
+          <div class="name">Northgate Co-working</div>
+          <div class="meta">Driver <b>Priya</b> · 6 bags</div>
+          <div class="status"><span class="chip c-del"><i aria-hidden="true">✓</i> Delivered 08:17</span></div>
+        </li>
+        <li class="d">
+          <div class="time">08:45<span>due</span></div>
+          <div class="name">Hollis Legal LLP</div>
+          <div class="meta">Driver <b>Marcus</b> · 3 bags</div>
+          <div class="status"><span class="chip c-del"><i aria-hidden="true">✓</i> Delivered 08:52</span></div>
+        </li>
+        <li class="d">
+          <div class="time">09:15<span>due</span></div>
+          <div class="name">Pinecrest Veterinary</div>
+          <div class="meta">Driver <b>Dee</b> · 2 bags</div>
+          <div class="status"><span class="chip c-del"><i aria-hidden="true">✓</i> Delivered 09:10</span></div>
+        </li>
+        <li class="d">
+          <div class="time">09:40<span>due</span></div>
+          <div class="name">Tidewell Software</div>
+          <div class="meta">Driver <b>Priya</b> · 5 bags</div>
+          <div class="status"><span class="chip c-del"><i aria-hidden="true">✓</i> Delivered 09:44</span></div>
+        </li>
+        <li class="d">
+          <div class="time">10:10<span>due</span></div>
+          <div class="name">Marlow Library Admin Office</div>
+          <div class="meta">Driver <b>Marcus</b> · 2 bags</div>
+          <div class="status"><span class="chip c-del"><i aria-hidden="true">✓</i> Delivered 10:05</span></div>
+        </li>
+        <li class="d late">
+          <div class="time">10:45<span>due</span></div>
+          <div class="name">Kestrel Insurance</div>
+          <div class="meta">Driver <b>Priya</b> · 4 bags · new ETA 11:55</div>
+          <div class="status"><span class="chip c-late"><i aria-hidden="true">!</i> Late · 55 min</span></div>
+        </li>
+        <li class="d late">
+          <div class="time">11:00<span>due</span></div>
+          <div class="name">Wexford Print Works</div>
+          <div class="meta">Driver <b>Marcus</b> · 3 bags · new ETA 11:50</div>
+          <div class="status"><span class="chip c-late"><i aria-hidden="true">!</i> Late · 40 min</span></div>
+        </li>
+        <li class="d way">
+          <div class="time">11:30<span>due</span></div>
+          <div class="name">Orchard Street Clinic</div>
+          <div class="meta">Driver <b>Dee</b> · 3 bags · ETA 11:45</div>
+          <div class="status"><span class="chip c-way"><i aria-hidden="true">→</i> On the way</span></div>
+        </li>
+        <li class="d">
+          <div class="time">12:15<span>due</span></div>
+          <div class="name">Juniper Design Studio</div>
+          <div class="meta">Driver <b>Dee</b> · 2 bags</div>
+          <div class="status"><span class="chip c-next"><i aria-hidden="true">○</i> Still to come</span></div>
+        </li>
+        <li class="d">
+          <div class="time">13:00<span>due</span></div>
+          <div class="name">Sable &amp; Co Accounting</div>
+          <div class="meta">Driver <b>Priya</b> · 4 bags</div>
+          <div class="status"><span class="chip c-next"><i aria-hidden="true">○</i> Still to come</span></div>
+        </li>
+        <li class="d">
+          <div class="time">13:45<span>due</span></div>
+          <div class="name">Eastfield Housing Trust</div>
+          <div class="meta">Driver <b>Marcus</b> · 5 bags</div>
+          <div class="status"><span class="chip c-next"><i aria-hidden="true">○</i> Still to come</span></div>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="sh">
+      <h2 id="sh">Bags in stock <small>2 running low</small></h2>
+      <ul class="stock">
+        <li>
+          <div class="row"><span class="coffee">Fernhill House Blend<span class="origin">Medium roast · Brazil &amp; Colombia</span></span><span class="count">38 <small>bags</small></span></div>
+          <div class="bar"><span style="width:76%"></span></div>
+          <p class="note">Par level 50</p>
+        </li>
+        <li>
+          <div class="row"><span class="coffee">Ethiopia Guji<span class="origin">Light roast · washed</span></span><span class="count">24 <small>bags</small></span></div>
+          <div class="bar"><span style="width:60%"></span></div>
+          <p class="note">Par level 40</p>
+        </li>
+        <li>
+          <div class="row"><span class="coffee">Colombia Huila<span class="origin">Medium roast · single origin</span></span><span class="count">17 <small>bags</small></span></div>
+          <div class="bar"><span style="width:57%"></span></div>
+          <p class="note">Par level 30</p>
+        </li>
+        <li class="low">
+          <div class="row"><span class="coffee">Sumatra Mandheling<span class="origin">Dark roast · single origin</span></span><span class="count">7 <small>bags</small></span></div>
+          <div class="bar"><span style="width:23%"></span></div>
+          <p class="note"><span class="chip c-low"><i aria-hidden="true">▼</i> Running low</span> Par level 30 · roast Tuesday</p>
+        </li>
+        <li class="low">
+          <div class="row"><span class="coffee">Decaf Swiss Water<span class="origin">Medium roast · Colombia</span></span><span class="count">4 <small>bags</small></span></div>
+          <div class="bar"><span style="width:20%"></span></div>
+          <p class="note"><span class="chip c-low"><i aria-hidden="true">▼</i> Running low</span> Par level 20 · roast Tuesday</p>
+        </li>
+      </ul>
+      <p class="foot">Bags are 340 g. Remaining deliveries need 21 bags in total, including 4 for Kestrel Insurance.</p>
+    </section>
+  </div>
+</div>
+</body>
+</html>
